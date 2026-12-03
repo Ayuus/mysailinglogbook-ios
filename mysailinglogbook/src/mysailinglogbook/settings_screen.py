@@ -28,7 +28,7 @@ import toga
 from toga.dialogs import ConfirmDialog, InfoDialog
 from toga.style.pack import COLUMN, NONE, ROW, Pack
 
-from nmea2log import app_settings, ebl_storage
+from nmea2log import app_constants, app_settings, ebl_storage
 
 from . import native_ui
 from .help_screen import HelpScreen
@@ -37,9 +37,6 @@ from .translations import t
 
 # What the form leaves free on each side of the screen (Pack margin=16 on the form box).
 _FORM_MARGIN = 16
-# The "Clear" button of a cache row plus the gap before it, and the same room to spare.
-_CACHE_BUTTON_WIDTH = 72 + 8 + 16
-_DELETE_BUTTON_WIDTH = 112 + 8 + 16
 
 
 _BOOT_INTERVAL_MINUTES = list(app_settings.BOOT_INTERVAL_CHOICES)
@@ -336,7 +333,7 @@ class SettingsScreen:
         )
         if not confirmed:
             return
-        for name in ("sample_cache.pkl", ".trip_cache.pkl"):
+        for name in (app_constants.SAMPLE_CACHE_FILE_NAME, app_constants.TRIP_CACHE_FILE_NAME):
             path = self.app.paths.data / name
             if path.is_dir():
                 import shutil

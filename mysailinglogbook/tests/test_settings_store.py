@@ -77,18 +77,6 @@ def test_is_w2k2_config_complete_treats_whitespace_only_as_blank(tmp_path):
     assert store.is_w2k2_config_complete is False
 
 
-def test_is_rest_upload_config_complete_needs_all_three_fields(tmp_path):
-    store = SettingsStore(tmp_path)
-    store.update(rest_upload_url="https://example.com/wp-json/nmea2log/v1/logbook")
-    assert store.is_rest_upload_config_complete is False
-
-    store.update(rest_upload_user="user")
-    assert store.is_rest_upload_config_complete is False
-
-    store.update(rest_upload_password="pw")
-    assert store.is_rest_upload_config_complete is True
-
-
 def test_switching_publishing_off_keeps_the_wordpress_details(tmp_path):
     store = SettingsStore(tmp_path)
     store.update(rest_upload_url="https://x/wp-json/nmea2log/v1/logbook", rest_upload_user="u", rest_upload_password="p")

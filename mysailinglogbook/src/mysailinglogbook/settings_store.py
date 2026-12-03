@@ -104,10 +104,6 @@ class SettingsStore:
         return self._values["rest_upload_password"]
 
     @property
-    def is_rest_upload_config_complete(self) -> bool:
-        return app_settings.is_rest_complete(self.rest_upload_url, self.rest_upload_user, self.rest_upload_password)
-
-    @property
     def publish_enabled(self) -> bool:
         """Whether publishing is switched on ("WordPress" picked in Settings), kept apart from the WordPress details:
         picking "don't publish" must not wipe them."""
